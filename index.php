@@ -1,0 +1,402 @@
+<?php
+require 'function.php';
+require 'cek.php';
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        /* Menata tampilan pagination di sebelah kanan */
+        .dataTables_paginate {
+            display: flex;
+            justify-content: flex-end;  /* Menempatkan tombol di sebelah kanan */
+            align-items: center;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        /* Menata tombol pagination */
+        .dataTables_paginate .paginate_button {
+            background-color: #343a40;
+            color: #ffffff;
+            border: 1px solid #dee2e6;
+            padding: 8px 16px;  /* Memberikan padding yang lebih besar */
+            margin: 0 5px;      /* Memberikan jarak antar tombol */
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            min-width: 40px;     /* Menetapkan lebar minimum untuk tombol */
+            text-align: center;  /* Menyelaraskan teks di dalam tombol */
+            display: inline-block;  /* Pastikan tombol berada dalam satu baris */
+        }
+
+        /* Efek saat tombol hover */
+        .dataTables_paginate .paginate_button:hover {
+            background-color: #ffffff;
+            color: #ffffff;
+        }
+
+        /* Tombol yang aktif */
+        .dataTables_paginate .paginate_button.active {
+            background-color: #ffffff;
+            color: #ffffff;
+            border: 1px solid #007bff;
+        }
+
+        /* Tombol disabled */
+        .dataTables_paginate .paginate_button:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+
+        /* Menata teks info jumlah entri */
+        .dataTables_info {
+            font-size: 0.9rem;
+            color: #ffffff;
+            padding-top: 10px;
+            padding-left: 10px;  /* Memberikan jarak kiri pada teks info */
+            margin-bottom: 10px;
+        }
+
+        /* Styling untuk tombol 'Previous' dan 'Next' */
+        .dataTables_paginate .paginate_button.previous,
+        .dataTables_paginate .paginate_button.next {
+            font-weight: bold;  /* Membuat teks 'Previous' dan 'Next' lebih menonjol */
+        }
+    </style>
+</head>
+
+<head>
+    <style>
+        /* Menambahkan margin-top untuk memastikan modal tidak terlalu ke atas */
+        .modal-dialog {
+            margin-top: 100px; /* Memberikan jarak atas yang lebih besar */
+            max-width: 500px;
+            width: 100%;  /* Modal akan menyesuaikan lebar layar */
+        }
+
+        /* Membuat modal lebih rapi dan terpusat */
+        .modal-content {
+            background-color: #343a40;
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        /* Menata tampilan pagination di sebelah kanan */
+        .dataTables_paginate {
+            display: flex;
+            justify-content: flex-end;  /* Menempatkan tombol di sebelah kanan */
+            align-items: center;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        /* Menata tombol pagination */
+        .dataTables_paginate .paginate_button {
+            background-color: #343a40;
+            color: #ffffff;
+            border: 1px solid #dee2e6;
+            padding: 8px 16px;  /* Memberikan padding yang lebih besar */
+            margin: 0 5px;      /* Memberikan jarak antar tombol */
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            min-width: 40px;     /* Menetapkan lebar minimum untuk tombol */
+            text-align: center;  /* Menyelaraskan teks di dalam tombol */
+            display: inline-block;  /* Pastikan tombol berada dalam satu baris */
+        }
+
+        /* Efek saat tombol hover */
+        .dataTables_paginate .paginate_button:hover {
+            background-color: #ffffff;
+            color: #ffffff;
+        }
+
+        /* Tombol yang aktif */
+        .dataTables_paginate .paginate_button.active {
+            background-color: #ffffff;
+            color: #ffffff;
+            border: 1px solid #007bff;
+        }
+
+        /* Tombol disabled */
+        .dataTables_paginate .paginate_button:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+
+        /* Menata teks info jumlah entri */
+        .dataTables_info {
+            font-size: 0.9rem;
+            color: #ffffff;
+            padding-top: 10px;
+            padding-left: 10px;  /* Memberikan jarak kiri pada teks info */
+            margin-bottom: 10px;
+        }
+
+        /* Styling untuk tombol 'Previous' dan 'Next' */
+        .dataTables_paginate .paginate_button.previous,
+        .dataTables_paginate .paginate_button.next {
+            font-weight: bold;  /* Membuat teks 'Previous' dan 'Next' lebih menonjol */
+        }
+    </style>
+</head>
+   
+<head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Stock Barang</title>
+         <style>
+           body {
+            <?php
+           $background_image = 'images/background.jpg';
+            echo "background-image: url('');";
+            echo "background-size: cover;";
+            echo "background-position: center center;";
+            echo "background-repeat: no-repeat;";
+            echo "min-height: 100vh;";
+        
+         ?>
+        }
+            h1.mt-4 {
+            color: #ffffff;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+            }
+
+         </style> 
+        
+        <link href="css/styles.css" rel="stylesheet" />
+        <link href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap4.min.css" rel="stylesheet" crossorigin="anonymous" />
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/js/all.min.js" crossorigin="anonymous"></script>
+   <style>
+    .zoomable{
+        width: 100px;
+    }
+    .zoomable:hover{
+        transform: scale(2.5);
+        transition: 0.3s ease;
+    }
+   </style>
+    </head>
+    <body class="sb-nav-fixed">
+        <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+            <a class="navbar-brand" href="index.php">Toko Bangunan STW
+            <div class="sb-nav-link-icon ms-4"><i class="fas fa-dolly"></i></div>
+            </a>       
+        </nav>
+        <div id="layoutSidenav">
+            <div id="layoutSidenav_nav">
+                <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+                    <div class="sb-sidenav-menu">
+                        <div class="nav">
+                            <a class="nav-link" href="index.php">
+                                <div class="sb-nav-link-icon"><i class="fas fa-archive"></i></div>
+                                Stock Barang
+                            </a>
+                            <a class="nav-link" href="masuk.php">
+                                <div class="sb-nav-link-icon"><i class="fas fa-download"></i></div>
+                                Barang Masuk
+                            </a>
+                            <a class="nav-link" href="keluar.php">
+                                <div class="sb-nav-link-icon"><i class="fas fa-upload"></i></div>
+                                Barang Keluar
+                            </a>
+                            <a class="nav-link" href="logout.php">
+                                <div class="sb-nav-link-icon"><i class="fas fa-user-circle"></i></div>
+                                Logout
+                            </a>                            
+                        </div>
+                    </div>
+                    <div class="sb-sidenav-footer">
+                        <div class="big">Logged in as:</div>
+                        bobi@gmail.com
+                    </div>
+                </nav>
+            </div>
+            <div id="layoutSidenav_content">
+                <main>
+                    <div class="container-fluid">
+                        <h1 class="mt-4">Stock Barang</h1>
+                        
+                        <div class="card mb-4">
+                            <div class="card-header">
+                             <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">
+                               Tambah Barang
+                             </button>
+                             <a href="export.php" class="btn btn-info">Export Data</a>
+                            </div>
+                            <div class="card-body">
+                            <?php
+                            $ambildatastock = mysqli_query($conn,"select * from stock where stock < 1");
+
+                            while($fetch=mysqli_fetch_array($ambildatastock)){
+                                $barang = $fetch['namabarang'];
+                            ?>
+                            <div class="alert alert-danger alert-dismissible">
+                            <button type="button" class="close" data-dismiss="alert">&times;</button>
+                            <strong>Perhatian!</strong> Stock <?=$barang;?> Telah Habis
+                            </div>
+                            <?php
+                            }
+                            ?>
+
+                            <div class="table-responsive">
+                                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Gambar</th>
+                                            <th>Nama Barang</th>
+                                            <th>Deskripsi</th>
+                                            <th>Stock</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                       
+                                    <?php
+                                    $ambilsemuadatastock = mysqli_query($conn,"select * from stock");
+                                    $i = 1;
+                                    while($data=mysqli_fetch_array($ambilsemuadatastock)){
+                                        $namabarang = $data['namabarang'];
+                                        $deskripsi = $data['deskripsi'];
+                                        $stock = $data['stock'];
+                                        $idb = $data['idbarang'];
+
+                                        //Cek ada gambar atau tidak
+                                        $gambar = $data['image'];
+                                        if($gambar==null){
+                                            //Jika ada gambar
+                                            $img = 'No Photo';
+                                        } else {
+                                            //Jika ada gambar
+                                            $img = '<img src="images/'.$gambar.'"class="zoomable">';
+
+                                        }
+                                        
+                                    ?>
+                                    <tr>
+                                        <td><?=$i++;?></td>
+                                         <td><?=$img;?></td>
+                                        <td><?=$namabarang;?></td>
+                                        <td><?=$deskripsi;?></td>
+                                        <td><?=$stock;?></td>
+                                        <td>
+                                            <button type="button" class="btn btn-warning" data-toggle="modal" data-target="#edit<?=$idb;?>">
+                                            Edit
+                                            </button>
+                                            <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#delete<?=$idb;?>">
+                                            Delete
+                                            </button>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Edit Modal -->
+                                    <div class="modal fade" id="edit<?=$idb;?>">
+                                    <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                        <h4 class="modal-title">Edit Barang</h4>
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <form method="post" enctype="multipart/form-data">
+                                        <div class="modal-body">
+                                        <input type="text" name="namabarang" value="<?=$namabarang;?>" class="form-control" required>
+                                        <br>
+                                        <input type="text" name="deskripsi" value="<?=$deskripsi;?>" class="form-control" required>
+                                        <br>
+                                        <input type="file" name="file" class="form-control">
+                                        <br>
+                                        <input type="hidden" name="idb" value="<?=$idb;?>">
+                                        <button type="submit" class="btn btn-primary" name="updatebarang">Submit</button>
+                                        </div> 
+                                        </form>
+                                        
+                                    </div>
+                                    </div>
+                                </div>
+                                
+                                    <!-- Delete Modal -->
+                                    <div class="modal fade" id="delete<?=$idb;?>">
+                                    <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                        <h4 class="modal-title">Hapus barang?</h4>
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                        </div>
+                                        
+                                        <form method="post">
+                                        <div class="modal-body">
+                                        Apakah Anda yakin ingin menghapus <?=$namabarang;?>?
+                                        <input type="hidden" name="idb" value="<?=$idb;?>">
+                                        <br>
+                                        <br>
+                                        <button type="submit" class="btn btn-danger" name="hapusbarang">Hapus</button>
+                                        </div>
+                                        </form>
+                                        
+                                    </div>
+                                    </div>
+                                </div>
+                                    <?php
+                                    };
+                                    ?>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+                <footer class="py-4 bg-white mt-auto">
+                    <div class="container-fluid">
+                        <div class="d-flex align-items-center justify-content-between small">
+                            <div>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+        <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+        <script src="js/scripts.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js" crossorigin="anonymous"></script>
+        <script src="assets/demo/chart-area-demo.js"></script>
+        <script src="assets/demo/chart-bar-demo.js"></script>
+        <script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js" crossorigin="anonymous"></script>
+        <script src="https://cdn.datatables.net/1.10.20/js/dataTables.bootstrap4.min.js" crossorigin="anonymous"></script>
+        <script src="assets/demo/datatables-demo.js"></script>
+    </body>
+  <div class="modal fade" id="myModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title">Tambah Barang</h4>
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+        
+         <form method="post" enctype="multipart/form-data">
+        <div class="modal-body">
+          <input type="text" name="namabarang" placeholder="Nama Barang" class="form-control" required>
+          <br>
+          <input type="text" name="deskripsi" placeholder="Deskripsi Barang" class="form-control" required>
+          <br>
+          <input type="number" name="stock" class="form-control"placeholder="Stock" required>
+          <br>
+          <input type="file" name="file" class="form-control">
+          <br>
+          <button type="submit" class="btn btn-primary" name="addnewbarang">Submit</button>
+        </div>
+        </form>
+        
+      </div>
+    </div>
+  </div>
+</html>
